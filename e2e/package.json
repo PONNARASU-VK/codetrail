@@ -1,0 +1,11 @@
+{
+  "name": "codetrail-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Real-browser end-to-end tests (optional). See README.md in this folder.",
+  "scripts": {
+    "functional": "node functional.mjs",
+    "sweep": "node sweep.mjs"
+  },
+  "dependencies": { "@sparticuz/chromium": "*", "puppeteer-core": "*" }
+}
