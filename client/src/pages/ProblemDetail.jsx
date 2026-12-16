@@ -53,7 +53,7 @@ export default function ProblemDetail() {
 
   return (
     <div className="stack-lg">
-      <div><Link to="/roadmap" className="muted" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><Icon name="left" size={16} /> Back to roadmap</Link></div>
+      <div><Link to="/roadmap" className="muted" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><Icon name="left" size={16} /> Back to Problems</Link></div>
       <div className="problem-layout">
         <section className="card stack">
           <div className="row wrap gap-sm"><DifficultyBadge level={problem.difficulty} /><span className="tag">{problem.platform}</span><StatusPill status={progress?.status} /></div>
