@@ -15,7 +15,8 @@ export function Brand({ to = '/' }) {
 
 const NAV = [
   { to: '/dashboard', label: 'Dashboard', icon: 'dashboard' },
-  { to: '/roadmap', label: 'Problems', icon: 'map' },
+  { to: '/roadmap', label: 'Problems', icon: 'code' },
+  { to: '/learning-roadmap', label: 'Roadmap', icon: 'map' },
   { to: '/leaderboard', label: 'Leaderboard', icon: 'trophy' },
   { to: '/profile', label: 'My Profile', icon: 'user' },
 ];

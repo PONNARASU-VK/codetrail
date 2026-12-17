@@ -1,3 +1,4 @@
+import { api } from '../api.js';
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -60,6 +61,7 @@ export function Login() {
           <input id="identifier" value={form.identifier} onChange={(e) => setForm({ ...form, identifier: e.target.value })} autoComplete="username" required autoFocus /></div>
         <div className="field"><label htmlFor="password">Password</label>
           <PasswordInput id="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} autoComplete="current-password" /></div>
+        <Link to="/forgot-password">Forgot Password?</Link>
         {error && <div className="field-error" role="alert">{error}</div>}
         <button className="btn primary block" disabled={busy || !form.identifier || !form.password}>{busy ? 'Logging in…' : 'Log in'}</button>
       </form>
@@ -98,4 +100,21 @@ export function Register() {
       </form>
     </AuthLayout>
   );
+}
+
+export function Recovery({ reset = false }) {
+ const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [confirm,setConfirm]=useState('');
+ const [busy,setBusy]=useState(false); const [error,setError]=useState(''); const [message,setMessage]=useState('');
+ const [token]=useState(()=>window.location.hash.slice(1));
+ const {logout}=useAuth();
+ async function submit(e){e.preventDefault();setError('');setBusy(true);try{
+  if(reset && password!==confirm) throw new Error('Passwords do not match');
+  const result=await api(reset?'/auth/reset-password':'/auth/forgot-password',{method:'POST',body:reset?{token,password}:{email}});
+  if(reset){await logout();window.history.replaceState(null,'',window.location.pathname);setMessage('Password updated. You can now log in.');}else setMessage(result.message);
+ }catch(err){setError(err.message);}finally{setBusy(false);}}
+ return <AuthLayout title={reset?'Reset password':'Forgot password'} subtitle={reset?'Choose a new password.':'Enter your registered email.'} footer={<Link to="/login">Back to login</Link>}>
+ {message?<p role="status">{message}</p>:<form className="stack" onSubmit={submit}>
+ {reset?<><div className="field"><label htmlFor="new-password">New password</label><PasswordInput id="new-password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete="new-password"/></div><div className="field"><label htmlFor="confirm-password">Confirm password</label><PasswordInput id="confirm-password" value={confirm} onChange={e=>setConfirm(e.target.value)} autoComplete="new-password"/></div></>:<div className="field"><label htmlFor="recovery-email">Email</label><input id="recovery-email" type="email" required value={email} onChange={e=>setEmail(e.target.value)}/></div>}
+ {error&&<p className="field-error" role="alert">{error}</p>}<button className="btn primary" disabled={busy}>{busy?'Please wait…':reset?'Reset password':'Send reset link'}</button></form>}
+ </AuthLayout>;
 }

@@ -42,7 +42,7 @@ export default function Roadmap() {
 
   return (
     <div className="stack-lg">
-      <div className="page-head"><div><h1>DSA Problem List</h1><p>{data ? `${data.total} problems` : 'Loading problems…'} · solve them on the original platform, then track them here.</p></div></div>
+      <div className="page-head"><div><h1>Problems</h1><p>{data ? `${data.total} problems` : 'Loading problems…'} · solve them on the original platform, then track them here.</p></div></div>
 
       <div className="card flat" style={{ padding: 16 }}>
         <div className="filters">

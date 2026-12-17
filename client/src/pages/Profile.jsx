@@ -9,7 +9,7 @@ import { Avatar, ConfirmModal, ErrorState, Skeleton, useToast } from '../compone
 import { DashboardSkeleton } from './Dashboard.jsx';
 
 export default function Profile() {
-  const { user, patchUser } = useAuth();
+  const { user, patchUser, logout } = useAuth();
   const toast = useToast();
   const { data, error, reload } = useApi('/profile/me');
   const { data: meta } = useApi('/meta');
@@ -98,7 +98,14 @@ export default function Profile() {
       </div>
 
       <StatsView stats={data.stats} />
+      {user.role !== "admin" && <DeleteAccount logout={logout} />}
       {confirmRemove && <ConfirmModal title="Remove LeetCode link?" message="The link will be removed from your profile. You can add it again later." confirmLabel="Remove" busy={busy} onConfirm={removeLeetcode} onClose={() => setConfirmRemove(false)} />}
     </div>
   );
+}
+
+function DeleteAccount({logout}) {
+ const [open,setOpen]=useState(false), [password,setPassword]=useState(''), [busy,setBusy]=useState(false), [error,setError]=useState('');
+ async function remove(e){e.preventDefault();setBusy(true);setError('');try{await api('/auth/account',{method:'DELETE',body:{password}});await logout();window.location.replace('/login');}catch(err){setError(err.message);setBusy(false);}}
+ return <section className="card stack"><h2>Delete account</h2><p className="muted">Permanently remove your account, progress and achievements. This cannot be undone.</p>{!open?<button className="btn danger" onClick={()=>setOpen(true)}>Delete account</button>:<form className="stack" onSubmit={remove}><label htmlFor="delete-password">Confirm with your current password</label><input id="delete-password" type="password" autoComplete="current-password" required value={password} onChange={e=>setPassword(e.target.value)}/>{error&&<p role="alert" className="field-error">{error}</p>}<div className="row gap"><button className="btn danger" disabled={busy}>Permanently delete my account</button><button type="button" className="btn ghost" disabled={busy} onClick={()=>{setOpen(false);setPassword('');setError('');}}>Cancel</button></div></form>}</section>;
 }

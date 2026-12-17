@@ -1,0 +1,20 @@
+import {useState,useRef} from 'react';
+import {Link} from 'react-router-dom';
+import {useApi} from '../hooks/useApi.js';
+import {DifficultyBadge,StatusPill,ErrorState,Skeleton} from '../components/ui.jsx';
+const nodes=[['Arrays & Hashing',420,20],['Two Pointers',250,120],['Stack',590,120],['Sliding Window',60,220],['Binary Search',310,220],['Linked List',560,220],['Trees',420,320],['Tries',120,420],['Heap / Priority Queue',420,420],['Backtracking',720,420],['Intervals',80,520],['Greedy',290,520],['Graphs',510,520],['1-D Dynamic Programming',730,520],['Advanced Graphs',400,620],['2-D Dynamic Programming',730,620],['Bit Manipulation',250,720],['Math & Geometry',570,720]];
+const edges=[[0,1],[0,2],[1,3],[1,4],[1,5],[2,5],[4,6],[5,6],[6,7],[6,8],[6,9],[8,10],[8,11],[9,12],[9,13],[12,14],[13,15],[13,16],[15,17]];
+const levels=['Easy','Medium','Hard'];
+const solved=items=>items.filter(p=>p.myStatus==='solved').length;
+export default function TopicRoadmap(){
+ const {data,error,reload}=useApi('/roadmap');const [selected,setSelected]=useState('Arrays & Hashing');const [zoom,setZoom]=useState(1);const viewport=useRef(null);const panel=useRef(null);
+ if(error)return <ErrorState error={error} onRetry={reload}/>;if(!data)return <Skeleton h={400}/>;
+ const items=data.items;const group=name=>items.filter(p=>p.category===name);const current=group(selected);
+ return <div className="stack-lg"><div className="page-head"><div><h1>Learning Roadmap</h1><p>NeetCode 250 · choose a topic and track your practice.</p></div><Link className="btn ghost" to="/roadmap">All problems</Link></div>
+ {items.length!==250&&<div className="notice info">Roadmap catalogue incomplete ({items.length}/250). Ask the administrator to run the upgrade script.</div>}
+ <div className="card stack"><h2>{solved(items)} / {items.length} solved</h2><progress value={solved(items)} max={items.length||1} style={{width:'100%'}}/><div className="row gap wrap">{levels.map(d=><span key={d}><DifficultyBadge level={d}/> {solved(items.filter(p=>p.difficulty===d))}/{items.filter(p=>p.difficulty===d).length}</span>)}</div></div>
+ <section className="card stack"><div className="row gap wrap"><button className="btn ghost" onClick={()=>setZoom(z=>Math.max(.3,z-.15))}>−</button><button className="btn ghost" onClick={()=>setZoom(z=>Math.min(1.8,z+.15))}>+</button><button className="btn ghost" onClick={()=>setZoom(Math.min(1,viewport.current.clientWidth/1020))}>Fit to width</button><span>{Math.round(zoom*100)}%</span></div>
+ <div ref={viewport} className="roadmap-viewport"><div style={{width:1020*zoom,height:820*zoom,position:'relative'}}><div className="roadmap-canvas" style={{transform:`scale(${zoom})`}}><svg width="1020" height="820" aria-hidden="true">{edges.map(([a,b])=><path key={`${a}-${b}`} d={`M ${nodes[a][1]+105} ${nodes[a][2]+68} C ${nodes[a][1]+105} ${nodes[b][2]-15}, ${nodes[b][1]+105} ${nodes[a][2]+83}, ${nodes[b][1]+105} ${nodes[b][2]}`} fill="none" stroke="#64748b" strokeWidth="2"/>)}</svg>{nodes.map(([name,x,y])=><button key={name} className={`roadmap-node ${selected===name?'active':''}`} style={{left:x,top:y}} aria-pressed={selected===name} onClick={()=>{setSelected(name);requestAnimationFrame(()=>panel.current?.scrollIntoView({block:'nearest',behavior:'smooth'}));}}><b>{name}</b><span>{solved(group(name))}/{group(name).length} solved</span></button>)}</div></div></div>
+ <label>Choose topic <select value={selected} onChange={e=>setSelected(e.target.value)}>{nodes.map(([n])=><option key={n}>{n}</option>)}</select></label></section>
+ <section ref={panel} className="card stack"><h2>{selected} · {solved(current)}/{current.length}</h2>{levels.map(d=>{const list=current.filter(p=>p.difficulty===d);return <details key={`${selected}-${d}`} open><summary><DifficultyBadge level={d}/> {solved(list)}/{list.length}</summary>{list.map(p=><article key={p.id} className="problem"><Link to={`/problems/${p.id}`}>{p.title}</Link><div className="actions"><StatusPill status={p.myStatus}/><Link className="btn ghost sm" to={`/problems/${p.id}`}>Track</Link></div></article>)}</details>;})}</section></div>;
+}

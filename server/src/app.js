@@ -6,6 +6,7 @@ import { config } from './config/env.js';
 import { pool, query } from './config/db.js';
 import { cors, originCheck, makeLimiters } from './middleware/security.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
+import { accountRoutes } from './routes/account.js';
 import { authRoutes } from './routes/auth.js';
 import { profileRoutes, publicProfileRoutes } from './routes/profile.js';
 import { problemRoutes } from './routes/problems.js';
@@ -56,6 +57,7 @@ export function createApp(overrides = {}) {
   app.use('/api', limiters.apiLimiter);
 
   app.use('/api/auth', authRoutes(limiters));
+  app.use('/api/auth', accountRoutes());
   app.use('/api/profile', profileRoutes());
   app.use('/api/users', publicProfileRoutes());
   app.use('/api', problemRoutes());          // /api/meta, /api/problems, /api/problems/:id

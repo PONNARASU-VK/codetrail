@@ -24,6 +24,10 @@ export function problemRoutes() {
       difficulties: DIFFICULTIES, statuses: STATUSES, avatars: AVATARS });
   }));
 
+  router.get('/roadmap', wrap(async (req,res)=>{
+    const {rows}=await query(`SELECT p.id,p.title,p.difficulty,p.url,r.category,up.status AS "myStatus" FROM roadmap_members r JOIN problems p ON p.id=r.problem_id LEFT JOIN user_problem_progress up ON up.problem_id=p.id AND up.user_id=$1 ORDER BY r.position`,[req.session?.userId??null]);
+    res.json({items:rows});
+  }));
   // Browse: search + filters + sort + pagination (all done inside PostgreSQL)
   router.get('/problems', wrap(async (req, res) => {
     const q = req.query;

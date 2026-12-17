@@ -110,7 +110,7 @@ export function StatsView({ stats, linkProblems = true }) {
         </div>
         <div className="card">
           <h2>Recent activity</h2>
-          {stats.recent.length === 0 ? <p className="muted">No activity yet. Pick a problem from the list and track it.</p> : (
+          {stats.recent.length === 0 ? <p className="muted">No activity yet. Pick a problem from the roadmap and track it.</p> : (
             <ul className="plain recent">
               {stats.recent.map((r) => (
                 <li key={r.problemId}>

@@ -7,3 +7,11 @@ build/
 *.log
 .DS_Store
 !.env.test.example
+
+# Database backups
+*.dump
+*.backup
+*.bak
+neon_connection.txt
+# Local third-party roadmap dataset
+server/db/neetcode-250.json

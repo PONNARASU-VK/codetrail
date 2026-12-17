@@ -22,7 +22,7 @@ function cleanProblem(b = {}) {
 async function guarded(fn) {
   try { return await fn(); } catch (err) {
     if (err.code === '23505') throw new HttpError(409, 'That name or URL already exists');
-    if (err.code === '23503') throw new HttpError(409, 'Something you referenced does not exist, or is still in use');
+    if (err.code === '23503' || err.code === '23001') throw new HttpError(409, 'Something you referenced does not exist, or is still in use');
     throw err;
   }
 }

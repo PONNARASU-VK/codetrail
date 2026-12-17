@@ -5,7 +5,7 @@ import { Brand } from '../components/Layout.jsx';
 import { Counter, SpotlightCard } from '../components/ui.jsx';
 
 const FEATURES = [
-  ['map', 'Curated DSA Problem Library', '115+ hand-picked problems across 17 topics. Search, filter and sort, then track each one.'],
+  ['map', 'Interactive DSA Roadmap', 'Master 250 curated problems across 18 topics with an interactive roadmap. Explore Easy, Medium and Hard challenges, track your progress and strengthen your problem-solving skills.'],
   ['flame', 'Streaks that mean something', 'One new solve a day keeps your streak alive. Re-saving old problems never inflates it.'],
   ['bolt', 'XP and achievements', 'Earn XP by difficulty and unlock eight badges, from Problem Explorer to Grandmaster.'],
   ['trophy', 'Leaderboards', 'Daily, weekly, monthly and all-time rankings. Compete with other developers.'],
@@ -68,7 +68,7 @@ export default function Landing() {
         <section className="section">
           <div className="section-title"><h2>How it works</h2></div>
           <div className="grid three steps">
-            {[['Pick a problem', 'Browse coding problems by topic or difficulty and open it on its original platform.'],
+            {[['Pick a problem', 'Browse the roadmap by topic or difficulty and open it on its original platform.'],
               ['Solve it, then log it', 'Mark it solved, attempted or to revisit, with your approach and notes.'],
               ['Watch your progress grow', 'Streaks, XP, badges and your rank update automatically.']].map(([t, p]) => (
               <div className="card step" key={t}><h3>{t}</h3><p className="muted" style={{ marginTop: 6 }}>{p}</p></div>
