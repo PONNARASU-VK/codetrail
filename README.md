@@ -138,13 +138,13 @@ GitHub provides source control and deployment integration with Vercel and Render
 | Arrays & Hashing | 22 |
 | Two Pointers | 13 |
 | Sliding Window | 9 |
-| Stack | 15 |
+| Stack | 14 |
 | Binary Search | 14 |
 | Linked List | 14 |
 | Trees | 23 |
 | Tries | 4 |
 | Heap / Priority Queue | 12 |
-| Backtracking | 16 |
+| Backtracking | 17 |
 | Graphs | 21 |
 | Advanced Graphs | 10 |
 | 1-D Dynamic Programming | 17 |
