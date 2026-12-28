@@ -18,8 +18,17 @@ export default function App() {
 
   // Wake up the Render backend when CodeTrail opens
   useEffect(() => {
-    fetch(`${import.meta.env.VITE_API_URL}/api/health`)
-      .catch(error => console.error('Backend warm-up failed:', error));
+    fetch('/api/health', {
+      cache: 'no-store'
+    })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+      })
+      .catch(error => {
+        console.warn('Backend warm-up failed:', error);
+      });
   }, []);
 
   return (
