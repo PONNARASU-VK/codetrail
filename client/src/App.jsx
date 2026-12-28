@@ -1,3 +1,5 @@
+
+import { useEffect } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { Protected, ShellLayout } from './components/Layout.jsx';
 import Landing from './pages/Landing.jsx';
@@ -13,6 +15,13 @@ import Admin from './pages/Admin.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 export default function App() {
+
+  // Wake up the Render backend when CodeTrail opens
+  useEffect(() => {
+    fetch(`${import.meta.env.VITE_API_URL}/api/health`)
+      .catch(error => console.error('Backend warm-up failed:', error));
+  }, []);
+
   return (
     <Routes>
       <Route path="/" element={<Landing />} />
