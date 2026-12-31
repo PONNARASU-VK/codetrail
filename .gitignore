@@ -1,17 +1,55 @@
+# Dependencies
 node_modules/
+
+# Environment variables and credentials
 .env
 .env.*
 !.env.example
-dist/
-build/
-*.log
-.DS_Store
 !.env.test.example
 
-# Database backups
+# Build files
+dist/
+build/
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Database backups and connection details
 *.dump
 *.backup
 *.bak
+*.sql.gz
 neon_connection.txt
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Testing reports and authentication states
+coverage/
+playwright-report/
+test-results/
+playwright/.auth/
+
+# Local hosting configuration
+.vercel/
+.netlify/
+
+# Cache and temporary files
+.cache/
+.vite/
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
 # Local third-party roadmap dataset
 server/db/neetcode-250.json
