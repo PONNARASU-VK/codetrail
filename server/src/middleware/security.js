@@ -23,13 +23,20 @@ export function cors(allowedOrigins) {
   };
 }
 
-// CSRF defence: browsers always attach an Origin header to cross-site writes.
-// If one is present on a write request, it must be our own frontend.
+// CSRF defence: state-changing requests must
+// originate from a trusted frontend.
 export function originCheck(allowedOrigins) {
   return (req, res, next) => {
-    if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next();
+    if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
+      return next();
+    }
+
     const origin = req.get('origin');
-    if (origin && !allowedOrigins.includes(origin)) return next(new HttpError(403, 'Origin not allowed'));
+
+    if (!origin || !allowedOrigins.includes(origin)) {
+      return next(new HttpError(403, 'Origin not allowed'));
+    }
+
     next();
   };
 }
