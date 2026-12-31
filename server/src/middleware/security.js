@@ -5,7 +5,7 @@ import { HttpError } from '../utils/httpError.js';
 export function cors(allowedOrigins) {
   return (req, res, next) => {
     const origin = req.get('origin');
-    if (origin && allowedOrigins.includes(origin)) {
+    if (!origin || !allowedOrigins.includes(origin)) {
       res.set({
         'Access-Control-Allow-Origin': origin,
         'Access-Control-Allow-Credentials': 'true',
